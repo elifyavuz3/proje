@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <!-- Sayfa karakter seti, mobil uyum ve başlık ayarları -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Pamuk'un Büyülü Pastanesi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Ana uygulama kapsayıcısı -->
+  <main class="oyun-sahnesi" aria-label="Pamuk'un Büyülü Pastanesi">
+    <!-- Kurdele Bahçesi için tam ekran oyun tuvali -->
+    <canvas id="oyunTuvali" aria-label="Kurdele Bahçesi oyun alanı" hidden></canvas>
+
+    <!-- Tüm ekranlarda kullanılan ortak üst bilgi çubuğu -->
+    <header class="ust-panel" id="ustPanel" hidden>
+      <div class="ust-sol">
+        <button type="button" class="kucuk-dugme" id="haritaDugmesi" hidden aria-label="Kasaba haritasına dön">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M15 6l-6 6 6 6"/>
+          </svg>
+          <span>Harita</span>
+        </button>
+
+        <div class="bilgi-kutu" aria-live="polite">
+          <span class="etiket">Puan</span>
+          <strong class="deger" id="toplamPuanGosterge">0</strong>
+        </div>
+      </div>
+
+      <div class="misafir-rozet" id="misafirGosterge" aria-live="polite">
+        Mutlu misafir 0/5
+      </div>
+
+      <div class="ust-sag">
+        <button type="button" class="ikon-dugme" id="sesDugmesi" aria-label="Sesi kapat" aria-pressed="false">
+          <svg class="ses-acik" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 9v6h4l5 4V5L8 9H4z"/>
+            <path class="ses-dalga" d="M16.5 8.5c1.1 1 1.7 2.2 1.7 3.5s-.6 2.5-1.7 3.5M19 6c1.8 1.6 2.8 3.8 2.8 6s-1 4.4-2.8 6"/>
+          </svg>
+          <svg class="ses-kapali" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 9v6h4l5 4V5L8 9H4z"/>
+            <path class="ses-dalga" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Açılış hikâye ekranı -->
+    <section class="ekran-katman" id="acilisEkrani" aria-labelledby="acilisBaslik">
+      <div class="masal-kart acilis-kart">
+        <img class="kart-tavsan" src="resimler/tavsan.png" alt="Sepet tutan sevimli tavşan Pamuk">
+        <h1 id="acilisBaslik" class="kart-baslik">Pamuk'un Büyülü Pastanesi</h1>
+        <p class="hikaye-metni">
+          Yarın Kurdele Festivali! Pamuk'un 5 misafire pasta yetiştirmesine yardım et.
+        </p>
+        <button type="button" class="ana-dugme" id="haritaAcDugmesi">Haritaya geç</button>
+      </div>
+    </section>
+
+    <!-- Kasaba haritası ana menü ekranı -->
+    <section class="ekran-katman harita-ekran" id="haritaEkrani" aria-labelledby="haritaBaslik" hidden>
+      <div class="harita-kapsayici">
+        <div class="harita-baslik-kutusu">
+          <h2 id="haritaBaslik" class="harita-baslik">Kasaba Haritası</h2>
+          <p class="harita-alt">Gitmek istediğin yeri seç</p>
+        </div>
+
+        <!-- CSS ile çizilmiş yol, ağaççıklar ve üç mekân -->
+        <div class="kasaba-haritasi">
+          <svg class="harita-yolu" viewBox="0 0 900 320" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M 110 210 C 260 280, 320 90, 450 165 C 580 240, 650 95, 790 190" fill="none" stroke="rgba(255,250,245,0.88)" stroke-width="26" stroke-linecap="round"/>
+            <path d="M 110 210 C 260 280, 320 90, 450 165 C 580 240, 650 95, 790 190" fill="none" stroke="rgba(214,174,142,0.65)" stroke-width="3" stroke-dasharray="10 12" stroke-linecap="round"/>
+          </svg>
+
+          <!-- Dekoratif çalılar ve çiçek noktaları -->
+          <span class="harita-cali cali-1" aria-hidden="true"></span>
+          <span class="harita-cali cali-2" aria-hidden="true"></span>
+          <span class="harita-cali cali-3" aria-hidden="true"></span>
+          <span class="harita-cali cali-4" aria-hidden="true"></span>
+
+          <!-- Kurdele Bahçesi düğmesi -->
+          <button type="button" class="mekan-kart mekan-bahce" id="bahceSecDugmesi">
+            <span class="cati cati-pembe" aria-hidden="true"></span>
+            <span class="mekan-gorunum">
+              <img src="resimler/kurdele.png" alt="Pembe kurdele">
+            </span>
+            <span class="mekan-ad">Kurdele Bahçesi</span>
+            <span class="mekan-aciklama">Kurdele topla, kombo yap</span>
+            <span class="mekan-skor">En yüksek: <b id="haritaBahceRekor">0</b></span>
+          </button>
+
+          <!-- Pasta Atölyesi düğmesi -->
+          <button type="button" class="mekan-kart mekan-atolye" id="atolyeSecDugmesi">
+            <span class="cati cati-altin" aria-hidden="true"></span>
+            <span class="mekan-gorunum">
+              <span class="mini-pasta-ikon" aria-hidden="true">
+                <span class="mp-sus"></span>
+                <span class="mp-krema"></span>
+                <span class="mp-kek"></span>
+                <span class="mp-tabak"></span>
+              </span>
+            </span>
+            <span class="mekan-ad">Pasta Atölyesi</span>
+            <span class="mekan-aciklama">Siparişe göre pasta yap</span>
+            <span class="mekan-skor" id="haritaMisafirBilgi">0/5 misafir mutlu</span>
+          </button>
+
+          <!-- Butik düğmesi -->
+          <button type="button" class="mekan-kart mekan-butik" id="butikSecDugmesi">
+            <span class="cati cati-yesil" aria-hidden="true"></span>
+            <span class="mekan-gorunum">
+              <span class="butik-askilik" aria-hidden="true">
+                <span class="askilik-cubuk"></span>
+                <span class="askilik-ayak"></span>
+              </span>
+            </span>
+            <span class="mekan-ad">Butik</span>
+            <span class="mekan-aciklama">Görünüm al ve seç</span>
+            <span class="mekan-skor" id="haritaButikBilgi">5 görünüm</span>
+          </button>
+        </div>
+
+        <div class="harita-alt-cubuk">
+          <span class="kayit-bilgi">En yüksek toplam puan: <strong id="haritaToplamRekor">0</strong></span>
+          <button type="button" class="yazi-dugme" id="festivalOnizleDugmesi" hidden>Festival ekranını aç</button>
+          <button type="button" class="yazi-dugme" id="sifirlaDugmesi">İlerlemeyi sıfırla</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kurdele Bahçesi oyun içi üst bilgi çubuğu -->
+    <div class="bahce-panel" id="bahcePanel" hidden>
+      <div class="bahce-kutu">
+        <span class="etiket">Bahçe</span>
+        <strong class="deger" id="bahcePuanGosterge">0</strong>
+      </div>
+
+      <div class="bahce-kutu seviye-kutu">
+        <span class="etiket">Seviye</span>
+        <strong class="deger" id="bahceSeviyeGosterge">1</strong>
+      </div>
+
+      <div class="kombo-rozet" id="komboGosterge" aria-live="polite">Kombo x1</div>
+
+      <div class="can-grubu" id="canGosterge" aria-label="Kalan can: 3">
+        <svg class="kalp-ikon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 20.5c-.4 0-.8-.15-1.1-.43C6.1 15.6 3 12.6 3 8.9 3 6.1 5.1 4 7.8 4c1.6 0 3.1.8 4.2 2.05C13.1 4.8 14.6 4 16.2 4 18.9 4 21 6.1 21 8.9c0 3.7-3.1 6.7-7.9 11.17-.3.28-.7.43-1.1.43z"/>
+        </svg>
+        <svg class="kalp-ikon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 20.5c-.4 0-.8-.15-1.1-.43C6.1 15.6 3 12.6 3 8.9 3 6.1 5.1 4 7.8 4c1.6 0 3.1.8 4.2 2.05C13.1 4.8 14.6 4 16.2 4 18.9 4 21 6.1 21 8.9c0 3.7-3.1 6.7-7.9 11.17-.3.28-.7.43-1.1.43z"/>
+        </svg>
+        <svg class="kalp-ikon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 20.5c-.4 0-.8-.15-1.1-.43C6.1 15.6 3 12.6 3 8.9 3 6.1 5.1 4 7.8 4c1.6 0 3.1.8 4.2 2.05C13.1 4.8 14.6 4 16.2 4 18.9 4 21 6.1 21 8.9c0 3.7-3.1 6.7-7.9 11.17-.3.28-.7.43-1.1.43z"/>
+        </svg>
+      </div>
+
+      <div class="bahce-kutu rekor-kutu bahce-rekor-kutu">
+        <span class="etiket">Rekor</span>
+        <strong class="deger" id="bahceRekorGosterge">0</strong>
+      </div>
+
+      <div class="kalkan-rozet" id="kalkanGosterge" aria-live="polite" hidden>Kalkan 3.0 sn</div>
+    </div>
+
+    <!-- Kurdele Bahçesi tur başlangıç ve ipucu katmanı -->
+    <p class="bahce-ipucu" id="bahceIpucu" hidden>
+      Ok tuşları, fare ya da dokunmayla Pamuk'u hareket ettir
+    </p>
+
+    <!-- Kurdele Bahçesi bitiş ekranı -->
+    <section class="ekran-katman" id="bahceBitisEkrani" aria-labelledby="bahceBitisBaslik" hidden>
+      <div class="masal-kart bitis-kart">
+        <div class="yildiz-sus" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.1 7.1L21 12l-6.9 2.9L12 22l-2.1-7.1L3 12l6.9-2.9L12 2z"/></svg>
+        </div>
+        <h2 id="bahceBitisBaslik" class="kart-baslik">Tur Tamamlandı</h2>
+        <p class="rekor-rozet" id="yeniRekorNotu" hidden>Yeni bahçe rekoru</p>
+
+        <div class="sonuc-kutulari">
+          <div class="sonuc-kutu">
+            <span class="etiket">Bahçe Puanı</span>
+            <strong class="sonuc-deger" id="sonBahcePuan">0</strong>
+          </div>
+          <div class="sonuc-kutu altin-kutu">
+            <span class="etiket">En Yüksek Bahçe</span>
+            <strong class="sonuc-deger" id="sonBahceRekor">0</strong>
+          </div>
+        </div>
+
+        <div class="dugme-satir">
+          <button type="button" class="ana-dugme" id="tekrarDugmesi">Tekrar oyna</button>
+          <button type="button" class="ikincil-dugme" id="bahcedenHaritaya">Haritaya dön</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pasta Atölyesi ekranı -->
+    <section class="ekran-katman atolye-ekran" id="atolyeEkrani" aria-labelledby="atolyeBaslik" hidden>
+      <div class="atolye-kart">
+        <h2 id="atolyeBaslik" class="gizli-baslik">Pasta Atölyesi</h2>
+
+        <!-- Müşteri ve sipariş konuşma balonu bölümü -->
+        <div class="musteri-alani">
+          <div class="musteri-sahne">
+            <div class="sabir-kapsayici" aria-label="Müşteri sabır çubuğu">
+              <div class="sabir-cubugu" id="sabirCubugu"></div>
+            </div>
+            <div class="atolye-deger-satir" aria-live="polite">
+              <span class="atolye-sure-bilgi" id="atolyeSureBilgi">12.0 sn</span>
+              <span class="atolye-puan-bilgi" id="atolyeKalanPuan">Puan: 10</span>
+            </div>
+
+            <!-- CSS ile çizilmiş hayvan müşteri -->
+            <div class="hayvan-musteri kedi" id="musteriKarakter" aria-hidden="true">
+              <div class="kuyruk"></div>
+              <div class="kulak kulak-sol"></div>
+              <div class="kulak kulak-sag"></div>
+              <div class="govde"></div>
+              <div class="kafa">
+                <span class="goz goz-sol"></span>
+                <span class="goz goz-sag"></span>
+                <span class="yanak yanak-sol"></span>
+                <span class="yanak yanak-sag"></span>
+                <span class="agiz-alani">
+                  <span class="burun"></span>
+                  <span class="agiz"></span>
+                </span>
+                <span class="biyik biyik-sol"></span>
+                <span class="biyik biyik-sag"></span>
+              </div>
+            </div>
+
+            <span class="musteri-isim" id="musteriIsim">Kedi Pamir</span>
+          </div>
+
+          <div class="konusma-balonu" id="konusmaBalonu" aria-live="polite">
+            <p class="balon-yazi" id="balonYazi">Şu pastayı rica edebilir miyim?</p>
+            <div class="siparis-ozet" id="siparisOzet"></div>
+          </div>
+        </div>
+
+        <!-- Ortadaki canlı pasta standı ve seçili Pamuk görünümü -->
+        <div class="tezgah-alani">
+          <div class="atolye-pamuk-kapsayici">
+            <img class="atolye-pamuk" id="atolyePamukResim" src="resimler/tavsan.png" alt="Seçili Pamuk görünümü">
+          </div>
+          <div class="pasta-puan-balonu" id="pastaGeriBildirim" hidden></div>
+          <div class="pasta-standi" id="pastaStandi" aria-label="Hazırlanan pasta önizlemesi">
+            <div class="pasta-sus" id="pastaSus"></div>
+            <div class="pasta-krema" id="pastaKrema"></div>
+            <div class="pasta-kek" id="pastaKek"></div>
+            <div class="stand-tabak"></div>
+            <div class="stand-ayak"></div>
+          </div>
+          <p class="secim-ozet" id="secimOzet">Kek tabanı, krema ve süs seç</p>
+        </div>
+
+        <!-- Pasta malzeme seçim düğmeleri -->
+        <div class="secim-paneli">
+          <div class="secim-satiri" role="group" aria-label="Kek tabanı seçimi">
+            <span class="secim-etiket">Kek tabanı</span>
+            <div class="secim-dugmeleri">
+              <button type="button" class="malzeme-dugme" data-tur="kek" data-deger="vanilya">
+                <i class="renk-nokta n-vanilya"></i>Vanilya
+              </button>
+              <button type="button" class="malzeme-dugme" data-tur="kek" data-deger="kakao">
+                <i class="renk-nokta n-kakao"></i>Kakao
+              </button>
+              <button type="button" class="malzeme-dugme" data-tur="kek" data-deger="cilekli">
+                <i class="renk-nokta n-cilekli"></i>Çilekli
+              </button>
+            </div>
+          </div>
+
+          <div class="secim-satiri" role="group" aria-label="Krema seçimi">
+            <span class="secim-etiket">Krema</span>
+            <div class="secim-dugmeleri">
+              <button type="button" class="malzeme-dugme" data-tur="krema" data-deger="pembe">
+                <i class="renk-nokta n-pembe"></i>Pembe
+              </button>
+              <button type="button" class="malzeme-dugme" data-tur="krema" data-deger="krem">
+                <i class="renk-nokta n-krem"></i>Krem
+              </button>
+              <button type="button" class="malzeme-dugme" data-tur="krema" data-deger="cikolata">
+                <i class="renk-nokta n-cikolata"></i>Çikolata
+              </button>
+            </div>
+          </div>
+
+          <div class="secim-satiri" role="group" aria-label="Süs seçimi">
+            <span class="secim-etiket">Süs</span>
+            <div class="secim-dugmeleri">
+              <button type="button" class="malzeme-dugme" data-tur="sus" data-deger="cilek">
+                <i class="renk-nokta n-cilek-sus"></i>Çilek
+              </button>
+              <button type="button" class="malzeme-dugme" data-tur="sus" data-deger="kurdele">
+                <img class="nokta-resim" src="resimler/kurdele.png" alt="">Kurdele
+              </button>
+              <button type="button" class="malzeme-dugme" data-tur="sus" data-deger="yildiz">
+                <i class="renk-nokta n-yildiz-sus"></i>Yıldız
+              </button>
+            </div>
+          </div>
+
+          <div class="atolye-aksiyonlar">
+            <button type="button" class="ikincil-dugme" id="temizleDugmesi">Temizle</button>
+            <button type="button" class="ana-dugme" id="servisDugmesi">Servis et</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Butik ekranı: oyun puanıyla alınan Pamuk görünümleri -->
+    <section class="ekran-katman butik-ekran" id="butikEkrani" aria-labelledby="butikBaslik" hidden>
+      <div class="masal-kart butik-kart">
+        <div class="butik-tente" aria-hidden="true"></div>
+        <h2 id="butikBaslik" class="kart-baslik">Butik</h2>
+        <p class="butik-aciklama">
+          Oyun puanlarınla Pamuk için yeni görünümler aç ve seç.
+        </p>
+
+        <div class="butik-izgara" id="butikKartlari" aria-live="polite"></div>
+
+        <button type="button" class="ikincil-dugme" id="butiktenHaritaya">Haritaya dön</button>
+      </div>
+    </section>
+
+    <!-- 5/5 mutlu misafir Kurdele Festivali kutlama ekranı -->
+    <section class="ekran-katman festival-ekran" id="festivalEkrani" aria-labelledby="festivalBaslik" hidden>
+      <canvas id="festivalTuvali" aria-hidden="true"></canvas>
+      <div class="masal-kart festival-kart">
+        <h2 id="festivalBaslik" class="kart-baslik">Kurdele Festivali Başladı</h2>
+        <p class="kart-alt-yazi">5 misafirin hepsi mutlu oldu, pastane pırıltılarla doldu.</p>
+
+        <!-- Zıplayan Pamuk ve mumları yanan festival pastası -->
+        <div class="festival-sahne" aria-hidden="true">
+          <div class="festival-tavsan-kapsayici">
+            <img class="festival-tavsan" src="resimler/tavsan.png" alt="">
+            <span class="festival-golge"></span>
+          </div>
+
+          <div class="festival-pasta">
+            <div class="mum-sirasi" id="mumSirasi">
+              <div class="mum"><span class="alev"></span></div>
+              <div class="mum"><span class="alev"></span></div>
+              <div class="mum"><span class="alev"></span></div>
+              <div class="mum"><span class="alev"></span></div>
+              <div class="mum"><span class="alev"></span></div>
+            </div>
+            <div class="fp-ust-kat"></div>
+            <div class="fp-alt-kat"></div>
+            <div class="fp-tabak"></div>
+          </div>
+        </div>
+
+        <div class="sonuc-kutulari">
+          <div class="sonuc-kutu">
+            <span class="etiket">Toplam Puan</span>
+            <strong class="sonuc-deger" id="festivalPuan">0</strong>
+          </div>
+          <div class="sonuc-kutu altin-kutu">
+            <span class="etiket">En Yüksek Puan</span>
+            <strong class="sonuc-deger" id="festivalRekor">0</strong>
+          </div>
+        </div>
+
+        <div class="dugme-satir">
+          <button type="button" class="ana-dugme" id="festivalYeniDugme">Yeni festival</button>
+          <button type="button" class="ikincil-dugme" id="festivalHaritaDugme">Haritaya dön</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Oyun mantığı dosyası -->
+  <script src="script.js"></script>
+</body>
+</html>
