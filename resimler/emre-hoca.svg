@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <!-- Emre Hoca - LEGENDARY pastel suluboya görünüm -->
+  <defs>
+    <radialGradient id="eHale" cx="50%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#fff4c4" stop-opacity="0.72"/>
+      <stop offset="68%" stop-color="#c9def2" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#c9def2" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="eYelek" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#87a9cc"/>
+      <stop offset="100%" stop-color="#6082a8"/>
+    </linearGradient>
+    <linearGradient id="eAltin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff1b8"/>
+      <stop offset="50%" stop-color="#e5bb5a"/>
+      <stop offset="100%" stop-color="#ba882c"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Altın ve gök mavisi parıltı halesi -->
+  <circle cx="120" cy="118" r="102" fill="url(#eHale)"/>
+
+  <!-- Küçük yıldız süsleri -->
+  <path d="M44 76 l4 10.5 10.5 4 -10.5 4 -4 10.5 -4 -10.5 -10.5 -4 10.5 -4z" fill="#f3ca66" opacity="0.92"/>
+  <path d="M196 68 l3.5 9.5 9.5 3.5 -9.5 3.5 -3.5 9.5 -3.5 -9.5 -9.5 -3.5 9.5 -3.5z" fill="#9bc0e0" opacity="0.9"/>
+  <path d="M196 150 l3 7.5 7.5 3 -7.5 3 -3 7.5 -3 -7.5 -7.5 -3 7.5 -3z" fill="#f3ca66" opacity="0.88"/>
+  <circle cx="54" cy="150" r="3" fill="#fffdf7"/>
+  <circle cx="180" cy="46" r="2.6" fill="#f3ca66"/>
+
+  <!-- Ayakkabılar -->
+  <ellipse cx="99" cy="213" rx="16" ry="8" fill="#5e4b45" stroke="#3f312d" stroke-width="2.2"/>
+  <ellipse cx="141" cy="213" rx="16" ry="8" fill="#5e4b45" stroke="#3f312d" stroke-width="2.2"/>
+
+  <!-- Pantolon bacakları -->
+  <path d="M84 186 L114 186 L112 212 L86 212 Z" fill="#6f7a88" stroke="#47515e" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M126 186 L156 186 L154 212 L128 212 Z" fill="#6f7a88" stroke="#47515e" stroke-width="2.2" stroke-linejoin="round"/>
+
+  <!-- Gömlek kolları -->
+  <path d="M82 146 C64 150 60 166 66 176 L84 174 Z" fill="#fffaf3" stroke="#6d5d56" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M158 146 C176 150 180 166 174 176 L156 174 Z" fill="#fffaf3" stroke="#6d5d56" stroke-width="2.2" stroke-linejoin="round"/>
+
+  <!-- Yelek ve kravat -->
+  <path d="M80 142 C82 136 158 136 160 142 L162 192 Q120 198 78 192 Z" fill="url(#eYelek)" stroke="#445c78" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M104 138 L120 168 L136 138 Z" fill="#fffaf3" stroke="#445c78" stroke-width="2"/>
+  <path d="M120 140 L125 148 L120 165 L115 148 Z" fill="url(#eAltin)" stroke="#8c6420" stroke-width="1.5"/>
+  <!-- Altın düğmeler -->
+  <circle cx="120" cy="175" r="3" fill="#fae095" stroke="#8c6420" stroke-width="1.2"/>
+  <circle cx="120" cy="186" r="3" fill="#fae095" stroke="#8c6420" stroke-width="1.2"/>
+
+  <!-- Küçük cep mendili -->
+  <path d="M138 158 L149 158 L144 151 Z" fill="#f7c8d6"/>
+
+  <!-- Saç arka -->
+  <path d="M74 96 C70 50 92 30 122 30 C152 30 172 52 168 96 Z" fill="#5e463e" stroke="#43302a" stroke-width="2.5"/>
+
+  <!-- Kulaklar -->
+  <circle cx="79" cy="100" r="8" fill="#ffe7d2" stroke="#8a6056" stroke-width="2"/>
+  <circle cx="161" cy="100" r="8" fill="#ffe7d2" stroke="#8a6056" stroke-width="2"/>
+
+  <!-- Yüz -->
+  <ellipse cx="120" cy="99" rx="40" ry="38" fill="#ffe7d2" stroke="#8a6056" stroke-width="2.2"/>
+  <!-- Hafif allık -->
+  <ellipse cx="96" cy="112" rx="7.5" ry="4.5" fill="#f3a9b8" opacity="0.42"/>
+  <ellipse cx="144" cy="112" rx="7.5" ry="4.5" fill="#f3a9b8" opacity="0.42"/>
+
+  <!-- Dalgalı öğretmen saçı ön kısmı -->
+  <path d="M78 82 C82 54 102 42 124 44 C146 46 160 58 162 84 C150 68 134 62 118 68 C104 62 88 68 78 82 Z" fill="#5e463e" stroke="#43302a" stroke-width="2.2" stroke-linejoin="round"/>
+  <!-- Küçük taç/yıldız parlaması -->
+  <path d="M120 26 l3.5 8 8 3.5 -8 3.5 -3.5 8 -3.5 -8 -8 -3.5 8 -3.5z" fill="url(#eAltin)" stroke="#8c6420" stroke-width="1.3"/>
+
+  <!-- Altın çerçeveli yuvarlak gözlük -->
+  <circle cx="104" cy="99" r="13" fill="rgba(255,255,255,0.4)" stroke="url(#eAltin)" stroke-width="2.8"/>
+  <circle cx="136" cy="99" r="13" fill="rgba(255,255,255,0.4)" stroke="url(#eAltin)" stroke-width="2.8"/>
+  <path d="M117 98 Q120 94 123 98" fill="none" stroke="url(#eAltin)" stroke-width="2.6" stroke-linecap="round"/>
+
+  <!-- Gözler ve güler yüz -->
+  <circle cx="104" cy="99" r="4.8" fill="#46322d"/>
+  <circle cx="102.5" cy="97" r="1.8" fill="#fff"/>
+  <circle cx="136" cy="99" r="4.8" fill="#46322d"/>
+  <circle cx="134.5" cy="97" r="1.8" fill="#fff"/>
+  <path d="M111 116 Q120 124 129 116" fill="none" stroke="#7c524b" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Sağ elde altın cep saati (süre +3 sn simgesi) -->
+  <circle cx="176" cy="144" r="16" fill="#fffaf0" stroke="url(#eAltin)" stroke-width="3.6"/>
+  <circle cx="176" cy="125" r="3.5" fill="url(#eAltin)"/>
+  <line x1="176" y1="144" x2="176" y2="134" stroke="#6082a8" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="176" y1="144" x2="184" y2="148" stroke="#ba882c" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="176" cy="144" r="2" fill="#5f4440"/>
+
+  <!-- Minik eller -->
+  <circle cx="170" cy="166" r="8" fill="#ffe7d2" stroke="#8a6056" stroke-width="2"/>
+  <circle cx="70" cy="168" r="8" fill="#ffe7d2" stroke="#8a6056" stroke-width="2"/>
+</svg>
