@@ -2,8 +2,8 @@
 
 **Kurdeleleri topla, pastaları yetiştir, efsanevi görünümlerin kilidini aç!**
 
-Link: [SİTE LİNKİ]
-Hazırlayan: [ADIN SOYADIN]
+Link: https://elifyavuz3.github.io/proje/
+Hazırlayan: Elif Yavuz
 
 ## Fikir
 Kurdele Festivali kapıda ve Pamuk'un pastanesi misafirlerle dolu. Gökten kurdeleler yağarken bulutlardan kaçmak, sabırsız müşterilere doğru pastayı yetiştirmek ve **Şahin Hoca**'ya yakalanmamak senin elinde. Pembe ve pırıltılı bir masal dünyasının içinde, refleks ve dikkat isteyen bir macera. Ders arasında "bir el daha" demek isteyen herkes için tasarlandı. Onu farklı yapan: iki ayrı oyun tek cüzdanda birleşiyor ve her görünüm yeni bir güç veriyor.
